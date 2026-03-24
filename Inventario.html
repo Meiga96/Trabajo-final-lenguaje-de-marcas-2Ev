@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario de Laura</title>
+    <link rel="stylesheet" href="Inventario.css">
+    <script src="Inventario.js" defer></script>
+</head>
+<body>
+    <button id="btnDarkMode" aria-pressed="false">Modo oscuro</button>
+    <h1>Inventario de Laura</h1>
+    <p class="descripcion">Añade productos, gestiona el stock y calcula el valor total del inventario.</p>
+
+    <div class="input-container">
+    <label for="name" class="visually-hidden">Nombre del producto</label>
+    <input type="text" id="name" placeholder="Nombre del producto" required>
+
+    <label for="price" class="visually-hidden">Precio del producto</label>
+    <input type="number" id="price" placeholder="Precio (€)" required>
+
+    <label for="stock" class="visually-hidden">Stock del producto</label>
+    <input type="number" id="stock" placeholder="Stock" required>
+
+    <button id="btnAdd">Agregar</button>
+    <button id="btnReset" disabled>Reset</button>
+    </div>
+    <div id="form-message" class="error-message"></div>
+
+    <!-- Resumen -->
+    <div class="stats">
+            Productos agregados: <span id="totalProducts">0</span> |
+            Valor inventario: <span id="totalValue"> 0  </span>€
+    </div>
+
+    <!-- Buscador -->
+    <div class="input-container">
+        <input type="text" id="search" placeholder="Buscar por nombre...">
+    </div>
+
+    <!-- Tabla de productos -->
+    <table id="productTable">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio (€)</th>
+            <th>Stock</th>
+            <th></th> 
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Filas agregadas dinámicamente -->
+    </tbody>
+</table>
+</body>
+</html>

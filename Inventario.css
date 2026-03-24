@@ -1,0 +1,216 @@
+/* --- Variables globales: tonos rosa/malva --- */
+:root {
+    --primary-color: #a855f7;       /* malva oscuro */
+    --primary-hover: #c084fc;       /* malva claro */
+    --bg-color: #fff0f6;            /* rosa muy suave de fondo */
+    --card-bg: #ffffff;             /* blanco para tarjetas y inputs */
+    --text-main: #4a1a4e;           /* texto principal, malva oscuro */
+    --text-muted: #9f7aea;          /* texto secundario, malva claro */
+    --danger: #f43f5e;              /* rosa fuerte para borrar */
+    --success: #ec4899;             /* rosa vibrante para éxito / compras */
+}
+
+body {
+    position: relative; 
+}
+
+/* Botón modo oscuro arriba derecha */
+#btnDarkMode {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+
+/* Modo oscuro */
+body.dark-mode {
+    --bg-color: #1a1a1a;
+    --card-bg: #2a2a2a;
+    --text-main: #f5f5f5;
+    --text-muted: #1a1a1a;
+    --primary-color: #bb86fc;
+    --primary-hover: #d0aaff;
+    --danger: #cf6679;
+    --success: #03dac6;
+}
+
+#btnDarkMode:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+.visually-hidden {
+    position: absolute !important;
+    height: 1px; width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+}
+
+/* --- Reset y tipografía --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
+
+h1 {
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/*espacio entre descripcion e inputs */
+.input-container {
+    padding: 1rem;
+}
+
+input {
+    flex-grow: 1;
+    padding: 5px 10px;
+    border: 2px solid #e0c1f6;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: var(--primary-color);
+}
+
+/* --- Botones del formulario --- */
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#btnAdd {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#btnAdd:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+#btnReset {
+    background-color: #ffe4f3;
+    color: var(--text-muted);
+}
+
+#btnReset:hover:not(:disabled) {
+    background-color: #f43f5e;
+    color: white;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- Mensajes --- */
+.hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+/* --- Mensaje de error en formulario --- */
+#error-message, #form-message {
+    color: var(--danger);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* --- Resumen --- */
+.stats {
+    font-weight: 600;
+    color: var(--text-muted);
+    background: #ffe4f3;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+/* --- Tabla de productos --- */
+table {
+    width: 100%;
+    max-width: 700px;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+}
+
+/* --- tbody tr:hover {
+    background-color: #fce7f3; /* rosa más fuerte */
+
+/* --- Botones dentro de la tabla --- */
+button.delete {
+    background-color: var(--danger);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+button.delete:hover {
+    background-color: #c02664;
+}
+
+/* --- Lápices inline para editar --- */
+.edit-icon {
+    cursor: pointer;
+    margin-left: 5px;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    transition: color 0.2s, transform 0.1s;
+}
+
+.edit-icon:hover {
+    color: var(--primary-hover);
+    transform: scale(1.2);
+}
+
+/* Ajuste columna acciones */
+th:last-child, td:last-child {
+    text-align: center;
+    width: 120px;
+}
+
